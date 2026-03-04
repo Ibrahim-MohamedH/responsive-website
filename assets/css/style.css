@@ -1,0 +1,236 @@
+* {
+    box-sizing: border-box;
+    margin: 0px;
+    padding: 0px;
+}
+
+/* ===== Home Start ====== */
+.home {
+    min-height: 100vh;
+    /* vh => view height */
+    background-image: url(../imgs/nature.jpg);
+    background-size: cover;
+    background-attachment: fixed;
+}
+
+.home .layout {
+    background-color: rgba(0, 0, 0, 0.5);
+    min-height: 100vh;
+    padding-bottom: 20px;
+}   
+
+/* ===== Nav Start ====== */
+.home .layout .nav {
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.home .layout .nav .menu-icon{
+    color: white;
+    font-size: 20px;
+    padding: 10px;
+    display: none;
+}
+.home .layout .nav ul {
+    list-style-type: none;
+    display: flex;
+}
+
+.home .layout .nav ul li {
+    /* float: right; */
+    margin: 20px;
+}
+.home .layout .nav .logo{
+    padding: 0px 10px;
+}
+.home .layout .nav .logo img {
+    width: 80px;
+}
+
+.home .layout .nav ul li a {
+    text-decoration: none;
+    padding: 10px;
+    color: white;
+}
+
+/* ===== Nav End ====== */
+/* ===== Caption Start ====== */
+.home .layout .caption {
+    text-align: center;
+}
+
+.home .layout .caption h1 {
+    color: white;
+    margin: 30px 0px;
+    font-size: 40px;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.home .layout .caption button {
+    border: 1px solid black;
+    border-radius: 16px;
+    padding: 10px 0px;
+    margin: 10px;
+    background-color: crimson;
+    color: white;
+    width: 15%;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+
+.home .layout .caption button:hover {
+    transform: scale(1.1) translateY(-5px);
+}
+
+/* ===== Caption End ====== */
+/* ===== About Us Start ====== */
+.about-us {
+    padding: 20px;
+    background-image: url(../imgs/nature2.jpg);
+    background-position: cover;
+    min-height: 100vh;
+}
+
+.about-us h2 {
+    text-align: center;
+    width: 30%;
+    margin: 0px auto 20px;
+    /* border: 4px solid black;
+    border-top: none; */
+    border-radius: 16px;
+    position: relative;
+}
+
+.about-us h2::after {
+    content: "Our Team";
+    position: absolute;
+    font-size: 28px;
+    color: rgba(0, 0, 0, 0.3);
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.about-us h2::before {
+    content: '';
+    width: 50%;
+    height: 3px;
+    background-color: black;
+    position: absolute;
+    bottom: 0px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.about-us p {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.about-us .row {
+    display: flex;
+    flex-wrap: wrap;
+    row-gap: 30px;
+}
+
+.about-us .row .card {
+    width: 25%;
+    padding: 0px 15px;
+}
+
+.about-us .row .card .user-image {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+.about-us .row .card .user-image img {
+    width: 100%;
+    height: 370px;
+}
+
+.about-us .row .card .user-image .overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.5);
+    top: 100%;
+    left: 100%;
+    /* inset: 0; */
+    transition: all 0.3s;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 10px;
+}
+
+.about-us .row .card .user-image:hover .overlay {
+    inset: 0;
+    /* top left right bottom*/
+}
+
+.about-us .row .card .user-image .overlay h3 {
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.about-us .row .card .user-image .overlay .icons {
+    width: 100%;
+    display: flex;
+    justify-content: space-evenly;
+
+    & a {
+        color: black;
+        text-decoration: none;
+        font-size: 20px;
+        transition: all 0.5s;
+
+        &:hover {
+            color: aquamarine;
+            transform: translateY(-5px);
+        }
+    }
+
+}
+/* ===== About Us End ====== */
+@media (max-width: 992px) {
+    .home .layout .caption button{
+        width: 25%;
+    }
+    .about-us h2 {
+        width: 35%;
+    }
+        .about-us .row .card{
+        width: 50%;
+    }
+}
+@media (max-width: 768px) {
+    .home .layout .nav ul{
+        display: none;
+    }
+    .home .layout .nav .menu-icon{
+        display: block;
+    }
+    .home .layout  .caption img{
+        width: 100%;
+    }
+    .home .layout .caption button{
+        width: 30%;
+    }
+    .about-us h2 {
+        width: 50%;
+    }
+}
+@media (max-width: 576px) {
+    .home .layout .caption button{
+        width: 40%;
+    }
+    .about-us h2 {
+        width: 100%;
+    }
+    .about-us .row .card{
+        width: 100%;
+    }
+}
